@@ -3,6 +3,7 @@ const path=require("path")
 const mysql=require("mysql2")
 
 const app=express()
+const port=3000;
 
 app.use(express.json())
 app.use(express.urlencoded({extended:true}));
@@ -88,3 +89,56 @@ app.get("/students/:id",(req,res)=>{
     res.json(results[0]);
 });
 });
+
+app.put("/students/:id",(req,res)=>{
+    const fullname = req.body.fullname?.trim();
+  const email = req.body.email?.trim();
+  const course_type = req.body.course_type?.trim();
+  const gender = req.body.gender?.trim();
+
+  if (!fullname || !email || !course_type || !gender) {
+    return res.status(400).json({ message: "Please full fill in all  informations." });
+  }
+
+  const sql = `
+    UPDATE registeration
+    SET fullname = ?, email = ?, course_type = ?, gender = ?
+    WHERE id = ?
+  `;
+db.query(
+    sql,
+    [fullname, email, course_type, gender, req.params.id],
+    (err, result) => {
+      if (err) {
+        if (err.code === "ER_DUP_ENTRY") {
+          return res.status(409).json({ message: "This email is already in use." });
+        }
+        console.error(err);
+        return res.status(500).json({ message: "Database error occurred." });
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: "Student not found." });
+      }
+      res.json({ message: "Student succesfully updated." });
+    }
+  );
+})
+
+app.delete("/students/:id", (req, res) => {
+  const sql = "DELETE FROM registeration WHERE id = ?";
+
+  db.query(sql, [req.params.id], (err, result) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ message: err.message });
+    }
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: "Student not found." });
+    }
+    res.json({ message: "Student deleted." });
+  });
+});
+
+app.listen(port,()=>{
+console.log(`the server runind under the port number${port}`)
+})
