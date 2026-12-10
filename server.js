@@ -32,3 +32,33 @@ app.get("/style.css",(req,res)=>{
     res.sendFile(path.json(__dirname,"style.css"))
 })
 
+app.post('/api/register', (req, res) => {
+  const fullname = req.body.fullname?.trim();
+  const email = req.body.email?.trim();
+  const course_type = req.body.course_type?.trim();
+  const gender = req.body.gender?.trim();
+
+  if (!fullname || !email || !course_type || !gender) {
+    return res.status(400).json({ message: "Please fill in all fields." });
+  }
+
+  const sql = `
+    INSERT INTO registeration (fullname, email, course_type, gender)
+    VALUES (?, ?, ?, ?)
+  `;
+
+  db.query(sql, [fullname, email, course_type, gender], (err, result) => {
+    if (err) {
+      if (err.code === 'ER_DUP_ENTRY') {
+        return res.status(409).json({ message: "This email is already registered." });
+      }
+      console.error(err);
+      return res.status(500).json({ message: "Database error occurred." });
+    }
+
+    res.status(201).json({
+      message: "Student registered.",
+      id: result.insertId,
+    });
+  });
+});
