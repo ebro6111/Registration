@@ -62,3 +62,29 @@ app.post('/api/register', (req, res) => {
     });
   });
 });
+
+
+app.get("/students",(req,res)=>{
+    const sql="SELECT*FROM registeration ORDER BY ID DESC"
+    db.query(sql,(err,result)=>{
+        if (err){
+            console.error(err);
+            return res.status(500).json({message:err.message});
+        }
+        res.json(results);
+    })
+})
+
+app.get("/students/:id",(req,res)=>{
+    const sql="SELECT*FROM registeration WHERE ID=?";
+    db.query(sql, [req.params.id], (err, results) => {
+    if (err) {
+      console.error(err);
+      return res.status(500).json({ message: err.message });
+    }
+    if (results.length === 0) {
+      return res.status(404).json({ message: "Student not found." });
+    }
+    res.json(results[0]);
+});
+});
