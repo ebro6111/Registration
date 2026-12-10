@@ -11,7 +11,7 @@ const db=mysql.createConnection({
     host:"localhost",
     user:"root",
     password:"",
-    database:"wabiq",
+    database:"wabip",
 })
 db.connect((err)=>{
     if(err){
@@ -21,3 +21,14 @@ db.connect((err)=>{
         console.log("connected mysql secessfully")
     }
 })
+
+app.get("/",(req,res)=>{
+    res.sendFile(path.json(__dirname,"index.html"))
+})
+app.get("/script.js",(req,res)=>{
+    res.sendFile(path.json(__dirname,"script.js"))
+})
+app.get("/style.css",(req,res)=>{
+    res.sendFile(path.json(__dirname,"style.css"))
+})
+
