@@ -8,36 +8,61 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="bg-light">
-
-  <header class="top py-4 mb-4 border-bottom bg-white">
+ <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
     <div class="container">
-      <h1 class="h3 mb-1 ">Wabiskills</h1>
-      <p class="subtitle text-muted mb-0">Student registration system</p>
+      <a class="navbar-brand fw-bold" href="/">Wabiskills</a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNav"
+        aria-controls="mainNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+        <div class="d-flex gap-2">
+          <a href="/login" class="btn btn-light btn-sm fw-semibold text-primary">
+            Login
+          </a>
+          <a href="/logout" class="btn btn-outline-light btn-sm fw-semibold">
+            Logout
+          </a>
+        </div>
+      </div>
     </div>
-  </header>
-
-  <main class="container pb-5">
-    <div class="row g-4">
-
-      <section class="col-lg-7">
-       <h1 class="mb-1">Wabiskills</h1>
-        <p class="subtitle mb-4">Student Registration System</p>
-
-        <h2 class="h5">About Us</h2>
-        <p class="mb-4">
-          Wabiskills trains students in Fullstack Web Development, Cyber Security,
-          and Data Science through practical, hands-on projects.
+  </nav>
+   <div class="row">
+   <section class="col-lg-7">
+        <span class="badge bg-primary-subtle text-primary mb-2">
+          Student Registration System
+        </span>
+        <h1 class="fw-bold text-primary mb-2">Wabiskills</h1>
+        <p class="text-secondary mb-4">
+          Practical tech training designed for real-world software and security careers.
         </p>
 
-        <h2 class="h5">Form Rules</h2>
-        <ol class="mb-0">
-          <li>Fill in all fields (full name, email, course, and gender).</li>
-          <li>Use your real full name without extra symbols.</li>
-          <li>Enter a valid, unique email address.</li>
-          <li>Select the right course and gender before submitting.</li>
-        </ol>
-      </section>
+        <section class="border-start border-4 border-primary ps-3 mb-4">
+          <h2 class="h5 fw-bold text-dark">About Us</h2>
+          <p class="text-secondary mb-0">
+            Wabiskills trains students in <strong class="text-dark">Fullstack Web Development</strong>,
+            <strong class="text-dark">Cyber Security</strong>, and
+            <strong class="text-dark">Data Science</strong> through hands-on projects.
+          </p>
+        </section>
 
+        <section class="border-start border-4 border-primary ps-3">
+          <h2 class="h5 fw-bold text-dark">Form Rules</h2>
+          <ol class="text-secondary mb-0">
+            <li class="mb-2">Fill in all required fields (full name, email, course, and gender).</li>
+            <li class="mb-2">Use your real full name without extra symbols.</li>
+            <li class="mb-2">Enter a valid, unique email address.</li>
+            <li>Select the right course and gender before submitting.</li>
+          </ol>
+        </section>
+      </section>
       <section class="col-lg-5">
         <div class="card shadow-sm">
           <div class="card-header bg-white py-3">
@@ -86,9 +111,9 @@
         </div>
       </section>
     </div>
-    <div class="row gap-2">
-         <div class="col-9  py-5">
-             <div class="card shadow-sm">
+     <div class="row gap-2">
+        <div class="col-9 py-5">
+        <div class="card shadow-sm">
           <div class="card-header bg-white py-3">
             <h2 class="h5 mb-0">Registered students (<span id="totalStudents">0</span>)</h2>
           </div>
@@ -111,8 +136,8 @@
             </div>
           </div>
         </div>
-         </div>
-    </div>
+        </div>
+     </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
