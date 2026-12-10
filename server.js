@@ -72,7 +72,7 @@ app.get("/students",(req,res)=>{
             console.error(err);
             return res.status(500).json({message:err.message});
         }
-        res.json(results);
+       res.json(result);
     })
 })
 
