@@ -3,7 +3,7 @@ const path=require("path")
 const mysql=require("mysql2")
 
 const app=express()
-const port=3000;
+
 
 app.use(express.json())
 app.use(express.urlencoded({extended:true}));
@@ -24,13 +24,13 @@ db.connect((err)=>{
 })
 
 app.get("/",(req,res)=>{
-    res.sendFile(path.json(__dirname,"index.html"))
+    res.sendFile(path.join(__dirname,"index.html"))
 })
 app.get("/script.js",(req,res)=>{
-    res.sendFile(path.json(__dirname,"script.js"))
+    res.sendFile(path.join(__dirname,"script.js"))
 })
 app.get("/style.css",(req,res)=>{
-    res.sendFile(path.json(__dirname,"style.css"))
+    res.sendFile(path.join(__dirname,"style.css"))
 })
 
 app.post('/api/register', (req, res) => {
@@ -139,6 +139,7 @@ app.delete("/students/:id", (req, res) => {
   });
 });
 
-app.listen(port,()=>{
-console.log(`the server runind under the port number${port}`)
-})
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});
