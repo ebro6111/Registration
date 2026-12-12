@@ -1,9 +1,0 @@
-CREATE DATABASE IF NOT EXISTS wabip;
-USE wabip;
-CREATE TABLE NOT EXISTS registeration (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    fullname VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL,
-    course_type VARCHAR(100) NOT NULL,
-    gender VARCHAR(20) NOT NULL
-);
