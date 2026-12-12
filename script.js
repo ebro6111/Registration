@@ -1,5 +1,5 @@
 const STUDENTS_API = "/students";
-const REGISTER_API = "/register";
+const REGISTER_API = "/api/register"; // FIX 1: must match app.post('/api/register') in the server
 
 
 const form = document.getElementById("studentForm");
@@ -37,6 +37,7 @@ function resetForm() {
   formTitle.textContent = "Register student";
   submitBtn.textContent = "Register student";
   cancelBtn.hidden = true;
+  window.history.replaceState({}, "", "/"); // remove ?edit=id from the address bar
 }
 
 async function loadStudents() {
@@ -90,13 +91,15 @@ function renderStudents(students) {
 
     const editBtn = document.createElement("button");
     editBtn.type = "button";
-    editBtn.className = "btn small";
+    editBtn.className = "btn small btn-warning";
     editBtn.textContent = "Edit";
-    editBtn.addEventListener("click", () => startEdit(student));
+    editBtn.addEventListener("click", () => {
+      window.location.href = `/?edit=${student.id}`; // FIX 2: server has "/" but no "/index.html"
+    });
 
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
-    deleteBtn.className = "btn small danger";
+    deleteBtn.className = "btn small btn-danger";
     deleteBtn.textContent = "Delete";
     deleteBtn.addEventListener("click", () => deleteStudent(student));
 
@@ -105,9 +108,26 @@ function renderStudents(students) {
     studentList.appendChild(tr);
   });
 }
+async function deleteStudent(student) {
+  if (!confirm(`Delete ${student.fullname}?`)) return;
+
+  try {
+    const response = await fetch(`${STUDENTS_API}/${student.id}`, {
+      method: "DELETE",
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      await loadStudents();
+    }
+    showMessage(data.message, !response.ok);
+  } catch (error) {
+    showMessage("Cannot reach the server. Is it running?", true);
+  }
+}
 
 // ---------- CREATE and UPDATE: form submit ----------
-(form) {
+if (form) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 

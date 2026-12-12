@@ -32,6 +32,9 @@ app.get("/script.js",(req,res)=>{
 app.get("/style.css",(req,res)=>{
     res.sendFile(path.join(__dirname,"style.css"))
 })
+app.get("/admin.html",(req,res)=>{
+    res.sendFile(path.join(__dirname,"admin.html"))
+})
 
 app.post('/api/register', (req, res) => {
   const fullname = req.body.fullname?.trim();
