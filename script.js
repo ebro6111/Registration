@@ -1,5 +1,5 @@
 const STUDENTS_API = "/students";
-const REGISTER_API = "/api/register";
+const REGISTER_API = "/register";
 
 
 const form = document.getElementById("studentForm");
@@ -25,11 +25,13 @@ let editId = null;
 
 
 function showMessage(text, isError = false) {
+  if (!message) return;
   message.textContent = text;
   message.className = isError ? "error" : "success";
 }
 
 function resetForm() {
+  if (!form) return;
   form.reset();
   editId = null;
   formTitle.textContent = "Register student";
@@ -105,78 +107,79 @@ function renderStudents(students) {
 }
 
 // ---------- CREATE and UPDATE: form submit ----------
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+(form) {
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  const student = {
-    fullname: fullname.value.trim(),
-    email: email.value.trim(),
-    course_type: course.value,
-    gender: gender.value,
-  };
+    const student = {
+      fullname: fullname.value.trim(),
+      email: email.value.trim(),
+      course_type: course.value,
+      gender: gender.value,
+    };
 
-  const isEditing = editId !== null;
-  const url = isEditing ? `${STUDENTS_API}/${editId} `: REGISTER_API;
-  const method = isEditing ? "PUT" : "POST";
+    const isEditing = editId !== null;
+    const url = isEditing ? `${STUDENTS_API}/${editId}` : REGISTER_API;
+    const method = isEditing ? "PUT" : "POST";
 
-  try {
-    const response = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(student),
-    });
-    const data = await response.json();
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(student),
+      });
+      const data = await response.json();
 
-    showMessage(data.message, !response.ok);
+      showMessage(data.message, !response.ok);
 
-    if (response.ok) {
-      resetForm();
-      loadStudents();
+      if (response.ok) {
+        resetForm();
+      }
+    } catch (error) {
+      showMessage("Cannot reach the server. Is it running?", true);
     }
-  } catch (error) {
-    showMessage("Cannot reach the server. Is it running?", true);
+  });
+
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", () => {
+      resetForm();
+      if (message) message.textContent = "";
+    });
   }
-});
 
-// ---------- UPDATE: fill the form with the chosen student ----------
-function startEdit(student) {
-  editId = student.id;
-  fullname.value = student.fullname;
-  email.value = student.email;
-  course.value = student.course_type;
-  gender.value = student.gender;
-
-  formTitle.textContent = "Edit student";
-  submitBtn.textContent = "Save changes";
-  cancelBtn.hidden = false;
-  message.textContent = "";
-
-  fullname.focus();
+  // Check if redirected from admin.html with ?edit=id
+  const editParam = new URLSearchParams(window.location.search).get("edit");
+  if (editParam) {
+    loadStudentForEdit(editParam);
+  }
 }
 
-cancelBtn.addEventListener("click", () => {
-  resetForm();
-  message.textContent = "";
-});
-
-
-async function deleteStudent(student) {
-  if (!confirm(`Delete ${student.fullname}?`)) return;
-
+async function loadStudentForEdit(id) {
   try {
-    const response = await fetch(`${STUDENTS_API}/${student.id}`, { method: "DELETE" });
-    const data = await response.json();
+    const response = await fetch(`${STUDENTS_API}/${id}`);
+    const student = await response.json();
 
-    showMessage(data.message, !response.ok);
-
-    if (response.ok) {
-      if (editId === student.id) resetForm();
-      loadStudents();
+    if (!response.ok) {
+      showMessage(student.message, true);
+      return;
     }
+
+    editId = student.id;
+    fullname.value = student.fullname;
+    email.value = student.email;
+    course.value = student.course_type;
+    gender.value = student.gender;
+
+    formTitle.textContent = "Edit student";
+    submitBtn.textContent = "Save changes";
+    cancelBtn.hidden = false;
+    fullname.focus();
   } catch (error) {
     showMessage("Cannot reach the server. Is it running?", true);
   }
 }
 
 // ---------- Start ----------
-loadStudents();
+if (studentList) {
+  loadStudents();
+}
